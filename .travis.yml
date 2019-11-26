@@ -1,22 +1,29 @@
 language: php
 
-php:
-  - 5.4
-  - 5.5
-  - 5.6
-  - 7.0
-  - 7.1
-  - 7.2
-  
 sudo: false
+
+matrix:
+  include:
+    - php: 5.4
+      dist: trusty
+    - php: 5.5
+      dist: trusty
+    - php: 5.6
+      dist: xenial
+    - php: 7.0
+      dist: xenial
+    - php: 7.1
+      dist: bionic
+    - php: 7.2
+      dist: bionic
+    - php: 7.3
+      dist: bionic
 
 cache:
   directories:
     - vendor
     - $HOME/.composer/cache
 
-before_script:
-  - composer install --no-interaction --prefer-source
+before_script: travis_retry composer install
 
-script:
-  - ant
+script: ant
